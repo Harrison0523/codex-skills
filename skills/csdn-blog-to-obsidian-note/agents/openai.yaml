@@ -1,0 +1,3 @@
+display_name: CSDN Blog to Obsidian
+short_description: Convert CSDN posts into Obsidian notes.
+default_prompt: Convert this CSDN blog into my Obsidian note, preserving original order, images, code, formulas, and code block languages.

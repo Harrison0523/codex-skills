@@ -1,0 +1,11 @@
+.codex/
+.omx/
+notes/
+csdn_article.html
+convert_csdn_to_note.py
+fix_obsidian_code_fences.py
+paste_to_obsidian_mcp.py
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
