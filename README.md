@@ -1,50 +1,59 @@
 # Codex Skills
 
-This repository contains reusable Codex skills.
+这个仓库用于分享可复用的 Codex skill。
 
-## Available Skills
+当前包含：
 
-### `csdn-blog-to-obsidian-note`
+- `csdn-blog-to-obsidian-note`：把用户自己的 CSDN 博客原样转换为 Obsidian Markdown 笔记。
 
-Convert a user-authored CSDN blog post into an Obsidian Markdown note while preserving the original article order.
+## `csdn-blog-to-obsidian-note`
 
-The skill is designed for workflows like:
+这个 skill 用于把一篇 CSDN 博客转换成 Obsidian 笔记，并尽量保持原文顺序不变，包括标题、正文、图片、代码块、列表、链接、表格和公式。
 
-1. You provide a CSDN blog URL.
-2. You confirm that the article is your own content or that you have permission to convert it verbatim.
-3. You provide the target Obsidian note path.
-4. Codex converts the blog into Markdown, downloads images, stores local attachments, fixes code block language labels, and writes the result into the target note.
+典型使用场景：
 
-## Features
+1. 用户提供一篇 CSDN 博客链接。
+2. 用户确认这篇文章是自己写的，或者自己有权做原样转换。
+3. 用户提供 Obsidian 目标笔记路径。
+4. Codex 抓取博客正文，下载图片，转换 Markdown，补全代码块语言，压缩图片并写入 Obsidian 笔记。
 
-- Preserves article order: title, text, headings, lists, links, images, code blocks, tables, and formulas where the source HTML exposes them.
-- Downloads article images and rewrites image links to local Obsidian-friendly relative paths.
-- Converts images to WebP by default to reduce note size.
-- Supports custom image folder, image filename prefix, image format, and compression quality.
-- Adds code fence language labels when confident:
-  - JSON config snippets -> `json`
-  - Python code -> `python`
-  - shell commands -> `bash`
-- Leaves uncertain code blocks unlabeled instead of guessing.
-- Writes into a managed block by default, so the same note can be updated later without overwriting unrelated content.
-- Avoids editing `.obsidian` plugin configuration files.
+## 功能
 
-## Requirements
+- 保留文章原始顺序：标题、正文、图片、代码、列表、链接、表格、公式等尽量按网页正文顺序输出。
+- 下载正文图片，并改写为 Obsidian 可直接显示的本地相对路径。
+- 默认把图片转换为 WebP，减少 Obsidian 仓库体积。
+- 支持自定义图片目录、图片名前缀、图片格式和压缩质量。
+- 自动给代码块补语言名：
+  - JSON 配置片段：`json`
+  - Python 代码：`python`
+  - 命令行片段：`bash`
+- 不确定语言的代码块不会强行猜测。
+- 默认写入一个可重复更新的托管块，避免覆盖目标笔记中的其他内容。
+- 不修改 `.obsidian` 插件配置文件。
 
-- Codex with local skills support.
-- Python 3.10 or newer.
-- Network access to download the CSDN article and its images.
-- Python packages:
+## 使用条件
+
+你需要准备：
+
+- 支持本地 skills 的 Codex。
+- Python 3.10 或更高版本。
+- 能访问 CSDN 页面和图片的网络环境。
+- Python 依赖：
 
 ```powershell
 python -m pip install beautifulsoup4 markdownify Pillow
 ```
 
-`Pillow` is required for WebP/JPG/PNG conversion. If you use `--format original`, image conversion is not needed, but installing Pillow is still recommended.
+说明：
 
-## Install
+- `beautifulsoup4` 用于解析网页正文。
+- `markdownify` 用于 HTML 到 Markdown 的基础转换。
+- `Pillow` 用于图片格式转换和压缩。
+- 如果使用 `--format original`，可以不转换图片格式，但仍建议安装 `Pillow`。
 
-Install this skill from GitHub with Codex's skill installer:
+## 安装 Skill
+
+使用 Codex 自带的 skill installer 从 GitHub 安装：
 
 ```powershell
 python C:\Users\25130\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py `
@@ -52,13 +61,13 @@ python C:\Users\25130\.codex\skills\.system\skill-installer\scripts\install-skil
   --path skills/csdn-blog-to-obsidian-note
 ```
 
-After installation, restart Codex so the skill list refreshes.
+安装后重启 Codex，让 skill 列表刷新。
 
-If your Codex home is not `C:\Users\25130\.codex`, adjust the path to your local `skill-installer` script.
+如果你的 Codex 目录不是 `C:\Users\25130\.codex`，请把命令前半段改成你自己机器上的 `.codex` 路径。
 
-## Usage In Codex
+## 在 Codex 中使用
 
-Start a new Codex conversation and ask:
+新开一个 Codex 对话，然后这样说：
 
 ```text
 $csdn-blog-to-obsidian-note
@@ -67,18 +76,18 @@ $csdn-blog-to-obsidian-note
 Obsidian 目标路径：D:\Obsidian\Study\Study\LLM\MCP.md
 ```
 
-Codex should then run the bundled script and report:
+Codex 会调用 skill 中的脚本，并在完成后报告：
 
-- target note path
-- attachment folder
-- image count
-- image reference count
-- code block count
-- detected code fence languages
+- 目标笔记路径
+- 图片附件目录
+- 图片数量
+- Markdown 中的图片引用数量
+- 代码块数量
+- 自动识别出的代码块语言
 
-## Direct Script Usage
+## 直接运行脚本
 
-You can also run the script directly after cloning this repository:
+如果你只是克隆了这个仓库，也可以直接运行脚本：
 
 ```powershell
 python .\skills\csdn-blog-to-obsidian-note\scripts\csdn_to_obsidian.py `
@@ -86,14 +95,14 @@ python .\skills\csdn-blog-to-obsidian-note\scripts\csdn_to_obsidian.py `
   --target "D:\Obsidian\Study\Study\LLM\MCP.md"
 ```
 
-Default behavior:
+默认行为：
 
-- writes to a managed block in the target note
-- stores attachments in `images` next to the target note
-- names images from the note name, for example `MCP-01.webp`
-- converts images to WebP with quality `75`
+- 写入目标笔记中的托管块。
+- 图片保存到目标笔记同级的 `images` 文件夹。
+- 图片名使用笔记文件名作为前缀，例如 `MCP-01.webp`。
+- 图片转换为 WebP，质量为 `75`。
 
-### Useful Options
+## 常用参数
 
 ```powershell
 python .\skills\csdn-blog-to-obsidian-note\scripts\csdn_to_obsidian.py `
@@ -106,48 +115,53 @@ python .\skills\csdn-blog-to-obsidian-note\scripts\csdn_to_obsidian.py `
   --mode replace-block
 ```
 
-Options:
+参数说明：
 
-- `--attachment-dir`: where local images should be saved.
-- `--image-prefix`: image filename prefix.
-- `--format`: `webp`, `png`, `jpg`, or `original`.
-- `--quality`: WebP/JPG quality.
-- `--mode replace-block`: update only the managed block. Default.
-- `--mode append`: append a new managed block.
-- `--mode replace`: replace the entire target note.
-- `--marker-id`: custom managed block marker id.
+- `--attachment-dir`：图片保存目录。
+- `--image-prefix`：图片文件名前缀。
+- `--format`：图片格式，可选 `webp`、`png`、`jpg`、`original`。
+- `--quality`：WebP/JPG 压缩质量。
+- `--mode replace-block`：只更新托管块，默认值。
+- `--mode append`：追加一个新的托管块。
+- `--mode replace`：替换整个目标笔记。
+- `--marker-id`：自定义托管块标记。
 
-## Obsidian Image Behavior
+## Obsidian 图片处理方式
 
-The skill does not rely on Obsidian's paste event. Instead, it mirrors the useful result of image-paste plugins:
+这个 skill 不依赖 Obsidian 的粘贴事件，也不要求 Obsidian 正在打开。
 
-- images are stored locally
-- images are compressed when requested
-- note links are relative Markdown links
+它会直接实现类似图片粘贴压缩插件的最终效果：
 
-Example generated image link:
+- 图片保存在本地附件目录。
+- 图片按需压缩。
+- Markdown 中使用相对路径引用图片。
+
+生成示例：
 
 ```markdown
 ![在这里插入图片描述](./images/MCP-01.webp)
 ```
 
-This works even when Obsidian is closed.
+这样笔记在 Obsidian 中可以直接显示图片，也不依赖临时工作目录。
 
-## Copyright And Permission
+## 版权和授权说明
 
-This skill is intended for user-authored posts or content where the user has permission to make a verbatim local copy.
+这个 skill 适用于：
 
-If the article is not user-authored or permission is unclear, Codex should not reproduce the full article verbatim. In that case, use a summary or structured study-note workflow instead.
+- 用户自己写的 CSDN 文章。
+- 用户拥有授权、可以原样转换的文章。
 
-## Known Limitations
+如果文章不是用户自己的，或者授权不明确，不应该把整篇文章原样复制成 Markdown。此时应该改为摘要、学习笔记或结构化整理。
 
-- CSDN page structure may change. The script currently expects the article body at `#content_views`.
-- Some dynamic or lazy-loaded content may not appear in the downloaded HTML.
-- Formula preservation depends on how formulas appear in the CSDN HTML.
-- Code language detection is heuristic. It intentionally avoids guessing when uncertain.
-- Private or login-required articles may need cookies or manual export, which this script does not currently handle.
+## 已知限制
 
-## Repository Layout
+- CSDN 页面结构可能变化。当前脚本默认从 `#content_views` 提取正文。
+- 一些动态加载或登录后才显示的内容，普通 HTML 抓取可能拿不到。
+- 公式能否完整保留，取决于 CSDN 页面里公式的 HTML 表达方式。
+- 代码语言识别是启发式的；不确定时会留空，避免误标。
+- 私密文章、付费文章或需要登录的文章，当前脚本不处理 cookie。
+
+## 仓库结构
 
 ```text
 skills/
